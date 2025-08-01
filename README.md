@@ -1,4 +1,7 @@
+
 # 🚀 Code Reviewer – AI-Powered Feedback Tool
+
+An AI-powered code reviewing tool built with React and Gemini 2.0 Flash.  
 
 Writing code is only half the job—*reviewing it makes you better*.  
 This project aims to bring intelligent, constructive feedback to every developer, especially those working solo.
@@ -10,6 +13,13 @@ This project aims to bring intelligent, constructive feedback to every developer
 ## 🎯 Project Purpose
 
 As developers, we often lack access to senior engineers for regular code reviews. This tool helps bridge that gap by using **Google Gemini 2.0 Flash** to provide automated and context-aware suggestions that feel human, practical, and educational.
+
+---
+
+## 🚀 Live Link (Frontend Only)
+
+> **https://code-reviewer-ai-two.vercel.app/**  
+**Note:** This link is only for visualizing and interacting with the UI. The backend functionalities like fetching code reviews will not work here.
 
 ---
 
@@ -54,13 +64,14 @@ Example Output:
 - AI Engine	Google Gemini API (gemini-2.0-flash)
 - Dev Tools	VS Code, GitHub, Nodemon
 
+---
 
 ## 📂 Project Structure
 
 ```
 code-reviewer/
 │
-├── client/               # React Frontend
+├── frontend/               # React Frontend
 │   ├── src/
 │   │   ├── components/   # Reusable UI Components
 │   │   ├── pages/        # Main Application Pages
@@ -68,7 +79,7 @@ code-reviewer/
 │   │   └── index.js      # Entry Point
 │   └── package.json
 │
-├── server/               # Node.js Backend
+├── backend/               # Node.js Backend
 │   ├── routes/           # API Endpoints
 │   ├── controllers/      # Request Handling Logic
 │   ├── services/         # Gemini Integration
@@ -77,129 +88,139 @@ code-reviewer/
 │   └── package.json
 │
 ├── README.md
-└── .env                  # Environment Variables
+└── .env                  # Environment Variables```
 
+---
+
+## ✍️ How to Use
+
+1. Paste or type your code into the editor.
+2. Select the language or context (optional).
+3. Click **"Review Code"**.
+4. Get instant feedback and suggestions from the AI.
+
+---
+
+## ⚙️ How to Run the Project Locally
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/your-username/code-reviewer-ai.git
+cd code-reviewer-ai
 ```
 
-⚙️ Setup Instructions
-🔧 Prerequisites
-Node.js and npm installed
+### 2. Setup Backend
 
-Gemini API Key (see below to generate)
-
-Git installed
-
-🔐 How to Generate Gemini API Key
-Go to: https://aistudio.google.com/app/apikey
-
-Sign in with your Google account
-
-Click "Create API Key"
-
-Copy the key securely for use in your .env file
-
-🛠 Installation & Running Locally
-1. Clone the Repository
-git clone https://github.com/C-MOHAMMED-ZAID/Code-Reviewer.git
-cd code-reviewer
-
-2. Backend Setup
-bash
-Copy
-Edit
-cd server
+```bash
+cd backend
 npm install
-touch .env
-Inside .env, add:
+```
 
-ini
-Copy
-Edit
+Create a `.env` file in the `server` directory:
+
+```
 GEMINI_API_KEY=your_google_gemini_api_key_here
-Start the backend server:
+```
 
-bash
-Copy
-Edit
-npm run dev
-Runs at: http://localhost:3000
+#### 🔑 How to Get Gemini API Key:
 
-3. Frontend Setup
-bash
-Copy
-Edit
-cd ../client
+1. Go to [Google AI Studio](https://makersuite.google.com/app/apikey).
+2. Sign in with your Google account.
+3. Generate a new API key.
+4. Paste it into your `.env` file like shown above.
+
+### 3. Setup Frontend
+
+```bash
+cd ../frontend
 npm install
+```
+
+### 4. Run the Project
+
+In one terminal (for backend):
+
+```bash
+cd backend
+node server.js
+```
+
+> Backend will run on: `http://localhost:3000`
+
+In another terminal (for frontend):
+
+```bash
+cd frontend
 npm run dev
-Runs at: http://localhost:5173
+```
 
-🌐 Deployment
-The frontend is deployed on Vercel for demo and UI interaction only:
+> Frontend will run on: `http://localhost:5173`
 
-🔗 Live Frontend (Vercel)
 
-⚠️ Note: The Vercel deployment does not connect with the backend.
-To fully experience code submission and AI feedback, please clone the repo and run both client and server locally as per instructions above.
+##📪 API Endpoints
+- Method	Route	Description
+- POST	/api/code/review	Submit code for feedback
 
-📪 API Endpoints
-Method	Route	Description
-POST	/api/code/review	Submit code for feedback
+---
 
-Request Format
-json
-Copy
-Edit
-{
-  "code": "your JavaScript or Python code here"
-}
-Response Format
-json
-Copy
-Edit
-{
-  "feedback": "AI-generated review string"
-}
-📈 Future Roadmap
- Support for Java, C++, and other languages
+## 🧠 Concepts Practiced
 
- Downloadable feedback (PDF or text)
+- React fundamentals (components, props, state, events)
+- Vite setup
+- Axios for API calls
+- Node.js + Express.js API
+- Integration with Google Gemini 2.0 Flash
+- Environment variable management
+- Deployment with Vercel (frontend only)
 
- Code highlighting and in-line issue marking
+---
 
- Admin dashboard with analytics
+## 📈 Future Roadmap
 
- Dark mode
+- Support for Java, C++, and other languages
+- Downloadable feedback (PDF or text)
+- Code highlighting and in-line issue marking
+- Admin dashboard with analytics
+- Dark mode
+- Feedback delivery via email
+- Plagiarism and code similarity check
 
- Feedback delivery via email
+---
 
- Plagiarism and code similarity check
+## 🙋‍♂️ Why I Built This
 
-🙋‍♂️ Why I Built This
-I wanted to create something genuinely useful—not just a practice project, but a tool that could help others too. Building this helped me deepen my understanding of:
+- I wanted to create something genuinely useful—not just a practice project, but a tool that could help others too. Building this helped me deepen my understanding of:
+- How to integrate third-party AI APIs (Google Gemini)
+- Structuring frontend-backend communication
+- Designing clean React interfaces with Tailwind CSS
+- Handling user input and real-time API interactions
 
-How to integrate third-party AI APIs (Google Gemini)
+---
 
-Structuring frontend-backend communication
+## 🧑‍💼 Author
 
-Designing clean React interfaces with Tailwind CSS
+- Mohammed Zaid C
+- Full-Stack Developer | MERN | Python | SQL
+- 📩 LinkedIn
+- 💻 GitHub
 
-Handling user input and real-time API interactions
 
-🧑‍💼 Author
-Mohammed Zaid C
-Full-Stack Developer | MERN | Python | SQL
-📩 LinkedIn
-💻 GitHub
+## 📧 Contact
 
-📄 License
+If you face any issues or have suggestions, feel free to reach out via [mohammedzaid.connect@gmail.com](mailto:mohammedzaid.connect@gmail.com).
+
+
+## 📄 License
+
 This project is licensed under the MIT License.
 Feel free to fork, modify, contribute, and make it better.
 
-🙏 Acknowledgements
-Google Gemini API for enabling intelligent code review
+---
 
-Developer communities and technical blogs
+## 🙏 Acknowledgements
 
-Fellow developers whose ideas inspired this project
-
-ChatGPT for brainstorming and architectural feedback
+- Google Gemini API for enabling intelligent code review
+- Developer communities and technical blogs
+- Fellow developers whose ideas inspired this project
+- ChatGPT for brainstorming and architectural feedback
